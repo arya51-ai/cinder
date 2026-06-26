@@ -1,6 +1,6 @@
 # Cinder
 
-A small, dynamically-typed programming language with a **bytecode compiler** and a **stack-based virtual machine**, written from scratch in C. No parser generators, no libraries — just a hand-written lexer, a single-pass Pratt compiler, a stack VM, and a **mark-and-sweep garbage collector**.
+Cinder is a small, dynamically typed programming language with a **bytecode compiler** and a **stack-based virtual machine**, written from scratch in C. No parser generators and no libraries, just a hand-written lexer, a single-pass Pratt compiler, a stack VM, and a **mark-and-sweep garbage collector**.
 
 ```
 fn makeCounter() {
@@ -145,8 +145,8 @@ Everything in [`examples/`](examples/) is runnable:
 
 | File | What it shows |
 |---|---|
-| [`mandelbrot.cin`](examples/mandelbrot.cin) | Renders the Mandelbrot set as ASCII art — floats, nested loops, short-circuit logic |
-| [`brainfuck.cin`](examples/brainfuck.cin) | A complete **Brainfuck interpreter written in Cinder** — proof the language is Turing-complete |
+| [`mandelbrot.cin`](examples/mandelbrot.cin) | Renders the Mandelbrot set as ASCII art, floats, nested loops, short-circuit logic |
+| [`brainfuck.cin`](examples/brainfuck.cin) | A complete **Brainfuck interpreter written in Cinder**, proof the language is Turing-complete |
 | [`closures.cin`](examples/closures.cin) | Counters, adders, and function composition built from closures |
 | [`sort.cin`](examples/sort.cin) | Recursive quicksort with in-place array partitioning |
 | [`primes.cin`](examples/primes.cin) | Sieve of Eratosthenes |
@@ -171,7 +171,7 @@ $ ./build/cinder examples/mandelbrot.cin
 
 The trickiest part of any closure implementation is letting an inner function keep using a variable after the outer function returns. Cinder uses the classic **open/closed upvalue** model:
 
-1. While the captured variable is still alive on the VM's value stack, its upvalue is *open* — it holds a pointer directly into the stack slot, so reads and writes from the closure and the original scope stay in sync.
+1. While the captured variable is still alive on the VM's value stack, its upvalue is *open*, it holds a pointer directly into the stack slot, so reads and writes from the closure and the original scope stay in sync.
 2. When that stack slot is about to be discarded (the scope ends, or the function returns), the upvalue is *closed*: the value is copied into the upvalue's own storage and the pointer is redirected there.
 
 Open upvalues are kept in a single list sorted by stack position, so multiple closures capturing the same variable share one upvalue and see each other's writes. See `captureUpvalue` and `closeUpvalues` in [`src/vm.c`](src/vm.c).
@@ -187,7 +187,7 @@ A precise tri-color mark-and-sweep collector lives in [`src/memory.c`](src/memor
 - **Sweep**: the intrusive object list is walked once; unmarked objects are freed and surviving marks are cleared for the next cycle.
 - Interned strings are held as **weak references** and pruned before the sweep so the string pool never dangles.
 
-Build with `make debug` to run everything under AddressSanitizer with `DEBUG_STRESS_GC`, which forces a full collection before *every* allocation — the harshest possible test for rooting bugs.
+Build with `make debug` to run everything under AddressSanitizer with `DEBUG_STRESS_GC`, which forces a full collection before *every* allocation, the harshest possible test for rooting bugs.
 
 ---
 
@@ -226,4 +226,4 @@ The suite runs each program in `tests/` and diffs its output against a checked-i
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
