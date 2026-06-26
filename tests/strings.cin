@@ -1,0 +1,8 @@
+print "hello" + " " + "world";
+print len("cinder");
+print "abcdef"[0];
+print "abcdef"[5];
+print "a\nb";
+print "quote: \"x\"";
+print "" + "joined";
+print len("");

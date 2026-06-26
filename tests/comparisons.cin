@@ -1,0 +1,24 @@
+// Ordered comparisons, including IEEE-754 NaN and infinity semantics.
+print 5 <= 5;
+print 5 >= 5;
+print 3 <= 5;
+print 7 >= 5;
+print 5 <= 4;
+print 4 >= 5;
+print 1 < 2;
+print 2 > 1;
+
+// Every comparison involving NaN is false (NaN is unordered).
+let nan = 0 / 0;
+print nan < 1;
+print nan > 1;
+print nan <= 1;
+print nan >= 1;
+print nan == nan;
+print nan != nan;
+
+// Infinity compares normally.
+let inf = 1 / 0;
+print inf > 1000000;
+print inf >= inf;
+print 0 - inf < 0;

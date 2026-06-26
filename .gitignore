@@ -1,0 +1,11 @@
+# Build artifacts
+build/
+*.o
+*.out
+*.dSYM/
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.swp

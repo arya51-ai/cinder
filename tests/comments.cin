@@ -1,0 +1,9 @@
+// A full-line comment.
+print 1; // A trailing comment.
+/* A block comment. */
+print 2;
+/* A
+   multi-line
+   block comment. */
+print 3;
+print /* inline */ 4;

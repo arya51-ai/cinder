@@ -1,0 +1,25 @@
+fn makeCounter() {
+  let c = 0;
+  fn inc() {
+    c = c + 1;
+    return c;
+  }
+  return inc;
+}
+
+let a = makeCounter();
+let b = makeCounter();
+print a();
+print a();
+print b();
+print a();
+
+fn adder(n) {
+  fn f(x) { return x + n; }
+  return f;
+}
+let add5 = adder(5);
+let add9 = adder(9);
+print add5(10);
+print add9(10);
+print add5(1);

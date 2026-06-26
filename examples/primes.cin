@@ -1,0 +1,28 @@
+// Sieve of Eratosthenes — finds all primes below a limit using an array as a
+// mutable boolean grid.
+
+fn primesBelow(limit) {
+  // sieve[i] == true means "i is still a candidate prime".
+  let sieve = [];
+  for (let i = 0; i < limit; i = i + 1) {
+    push(sieve, true);
+  }
+
+  let result = [];
+  for (let p = 2; p < limit; p = p + 1) {
+    if (sieve[p]) {
+      push(result, p);
+      // Strike out every multiple of p.
+      for (let m = p * p; m < limit; m = m + p) {
+        sieve[m] = false;
+      }
+    }
+  }
+  return result;
+}
+
+let primes = primesBelow(50);
+print "Primes below 50:";
+print primes;
+print "Count:";
+print len(primes);

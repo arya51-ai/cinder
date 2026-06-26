@@ -1,0 +1,29 @@
+// Fibonacci, computed two ways.
+
+// Recursive definition — exercises function calls and the call stack.
+fn fib(n) {
+  if (n < 2) return n;
+  return fib(n - 1) + fib(n - 2);
+}
+
+print "Recursive:";
+for (let i = 0; i < 15; i = i + 1) {
+  write(fib(i));
+  write(" ");
+}
+print "";
+
+// Iterative definition — exercises loops and local reassignment.
+fn fibIter(n) {
+  let a = 0;
+  let b = 1;
+  for (let i = 0; i < n; i = i + 1) {
+    let tmp = a + b;
+    a = b;
+    b = tmp;
+  }
+  return a;
+}
+
+print "Iterative fib(30):";
+print fibIter(30);

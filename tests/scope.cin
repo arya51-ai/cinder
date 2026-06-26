@@ -1,0 +1,17 @@
+let x = "global";
+{
+  let x = "outer";
+  {
+    let x = "inner";
+    print x;
+  }
+  print x;
+}
+print x;
+
+let y = 1;
+{
+  y = 2;
+  print y;
+}
+print y;

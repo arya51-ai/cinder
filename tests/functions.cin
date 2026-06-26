@@ -1,0 +1,24 @@
+fn add(a, b) { return a + b; }
+print add(3, 4);
+
+fn fact(n) {
+  if (n <= 1) return 1;
+  return n * fact(n - 1);
+}
+print fact(5);
+
+fn noReturn() {}
+print noReturn();
+
+fn early(x) {
+  if (x) return "yes";
+  return "no";
+}
+print early(true);
+print early(false);
+
+// Mutual recursion through global names.
+fn isEven(n) { if (n == 0) return true; return isOdd(n - 1); }
+fn isOdd(n) { if (n == 0) return false; return isEven(n - 1); }
+print isEven(10);
+print isOdd(7);

@@ -1,0 +1,12 @@
+// Indexing temporary (non-rooted) strings. These exercise the GC-safety of the
+// string-index path: the container must stay reachable across the allocation of
+// the result character.
+print ("ab" + "c")[1];
+print ("hello" + "!")[5];
+print str(123)[0];
+print str(456)[2];
+print chr(65)[0];
+
+let s = "x" + "yz";
+print s[0];
+print s[2];

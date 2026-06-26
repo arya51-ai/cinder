@@ -1,0 +1,38 @@
+// Recursive quicksort over an array of numbers. Demonstrates array mutation,
+// recursion, and in-place partitioning.
+
+fn swap(arr, i, j) {
+  let tmp = arr[i];
+  arr[i] = arr[j];
+  arr[j] = tmp;
+}
+
+fn partition(arr, low, high) {
+  let pivot = arr[high];
+  let i = low - 1;
+  for (let j = low; j < high; j = j + 1) {
+    if (arr[j] <= pivot) {
+      i = i + 1;
+      swap(arr, i, j);
+    }
+  }
+  swap(arr, i + 1, high);
+  return i + 1;
+}
+
+fn quicksort(arr, low, high) {
+  if (low < high) {
+    let p = partition(arr, low, high);
+    quicksort(arr, low, p - 1);
+    quicksort(arr, p + 1, high);
+  }
+}
+
+let data = [9, 3, 7, 1, 8, 2, 6, 5, 4, 0];
+print "Before:";
+print data;
+
+quicksort(data, 0, len(data) - 1);
+
+print "After:";
+print data;

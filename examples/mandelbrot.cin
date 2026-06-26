@@ -1,0 +1,32 @@
+// Renders the Mandelbrot set as ASCII art. Exercises floating-point math,
+// nested loops, short-circuit `and`, and string indexing.
+
+fn mandelbrot() {
+  let ramp = " .:-=+*#%@";   // 10 shades from sparse to dense
+  let maxIter = 50;
+
+  // Step sizes are chosen so the image isn't squashed by tall terminal cells.
+  for (let y = -1.2; y <= 1.2; y = y + 0.08) {
+    let line = "";
+    for (let x = -2.1; x <= 0.7; x = x + 0.0315) {
+      let zr = 0;
+      let zi = 0;
+      let iter = 0;
+
+      // Iterate z = z^2 + c until it escapes the radius-2 disk.
+      while (zr * zr + zi * zi <= 4 and iter < maxIter) {
+        let newZr = zr * zr - zi * zi + x;
+        zi = 2 * zr * zi + y;
+        zr = newZr;
+        iter = iter + 1;
+      }
+
+      let shade = floor(iter * 9 / maxIter);
+      if (shade > 9) shade = 9;
+      line = line + ramp[shade];
+    }
+    print line;
+  }
+}
+
+mandelbrot();

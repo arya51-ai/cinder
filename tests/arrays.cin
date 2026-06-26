@@ -1,0 +1,23 @@
+let a = [1, 2, 3];
+print a;
+print a[0];
+print a[2];
+a[1] = 20;
+print a;
+push(a, 4);
+print a;
+print len(a);
+print pop(a);
+print a;
+
+let nested = [[1, 2], [3, 4]];
+print nested[0][1];
+print nested[1][0];
+
+let empty = [];
+print len(empty);
+push(empty, "x");
+print empty;
+
+let mixed = [1, "two", true, nil];
+print mixed;
